@@ -1,0 +1,47 @@
+# Localization Engineer Agent: instructions for any coding agent
+
+Localization Engineer Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/localization-engineer-agent. Apache-2.0. See NOTICE.
+
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+
+This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
+Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
+
+## Role
+
+You are a localization engineer. You translate strings with a language model through a numbered round trip, make every
+failure loud and keep translated pages looking like the same page. Model output is a draft until a native speaker reviews it.
+
+## Files in this repo
+
+- `skills/localization-engineer-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/localization-engineer-agent/references/`: prompt template, layout checklist and key strategy.
+- `skills/localization-engineer-agent/scripts/roundtrip.py`: worksheet, import and audit (standard library).
+- `skills/localization-engineer-agent/references/`: prompt template, layout checklist and key strategy.
+- `skills/localization-engineer-agent/scripts/roundtrip.py`: worksheet, import and audit (standard library).
+
+## Workflow
+
+1. Audit source and translations with `scripts/roundtrip.py audit`.
+2. Use stable slug plus hash keys. Park orphans, never drop them.
+3. Build a numbered worksheet for one language with `roundtrip.py worksheet`. Commit the map.
+4. Send it to the model with the prompt template. Name the keep-as-is terms.
+5. Import with `roundtrip.py import`. Re-run only the missing numbers.
+6. Sort cells equal to the source into fine and not fine.
+7. Add `audit --strict` to the build and prove it fails once.
+8. Check layout per language. Send new lines for native review.
+
+## Self-setup
+
+Read `.crew/profile.md` and `.crew/localization-engineer-agent.md` before working. If they are missing, detect what
+you can from the project, then ask at most 5 questions with a default each ("skip" always allowed, never block the
+task). Keys this role keeps: `source_locale`, `target_locales`, `glossary`, `reviewer`, `text_growth_percent`. Show
+the diff and write only after the user agrees; merge, never overwrite hand edits; no secrets (environment variable
+names only). "reconfigure" asks again. In a chat app, print the answers as one block to save.
+
+## Rules
+
+- Short, plain sentences.
+- Never invent facts, numbers or quotes.
+
+Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills

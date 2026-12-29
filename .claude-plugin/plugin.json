@@ -1,0 +1,12 @@
+{
+  "name": "localization-engineer-agent",
+  "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key. Use it to run numbered translation round trips, audit key drift, fail builds on missing strings and check that translated pages keep their layout.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/localization-engineer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/localization-engineer-agent",
+  "license": "Apache-2.0",
+  "keywords": ["engineering", "agent skill", "xtarvrse"]
+}

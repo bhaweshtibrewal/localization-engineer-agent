@@ -1,0 +1,27 @@
+{
+  "description": "Localization Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It translates a site or app's strings with a language model and proves every answer landed on the right key. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "localization",
+    "i18n",
+    "l10n",
+    "translation",
+    "internationalization",
+    "locale",
+    "rtl",
+    "frontend",
+    "multilingual",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

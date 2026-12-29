@@ -1,0 +1,14 @@
+{
+  "name": "localization-engineer-agent",
+  "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key. Use it to run numbered translation round trips, audit key drift, fail builds on missing strings and check that translated pages keep their layout.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "localization-engineer-agent",
+      "source": "./",
+      "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key. Use it to run numbered translation round trips, audit key drift, fail builds on missing strings and check that translated pages keep their layout."
+    }
+  ]
+}
