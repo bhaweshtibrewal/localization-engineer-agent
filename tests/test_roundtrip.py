@@ -63,3 +63,25 @@ def test_runs_with_no_crew_folder():
         with contextlib.redirect_stdout(io.StringIO()):
             test_strict_audit_exit_code()
     _in_empty_dir(body)
+
+
+def test_rerun_of_only_the_gaps_reports_nothing_missing():
+    mapping = {"1": "b.close", "2": "c.brand"}
+    trans = {}
+    first = rt.do_import("1 | Fermer", mapping, trans, "fr")
+    assert first["missing"] == ["2"]
+    second = rt.do_import("2 | Acme", mapping, trans, "fr")
+    assert second["missing"] == [] and second["filled"] == 1
+
+
+def test_audit_command_lists_orphans_and_cells_equal_to_source():
+    import contextlib, io, json, tempfile, os
+    with tempfile.TemporaryDirectory() as d:
+        s, t = os.path.join(d, "s.json"), os.path.join(d, "t.json")
+        json.dump(SRC, open(s, "w"))
+        json.dump({"fr": {"a.next": "Next", "old.key": "x"}}, open(t, "w"))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rt.main(["audit", s, t])
+    out = buf.getvalue()
+    assert "orphan old.key" in out and "same as source a.next" in out

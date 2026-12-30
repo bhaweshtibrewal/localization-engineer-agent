@@ -56,7 +56,8 @@ def do_import(reply, mapping, trans, lang, overwrite=False):
             continue
         table[key] = text
         filled += 1
-    missing = sorted((n for n in mapping if n not in got), key=int)
+    # a number already filled in an earlier run is not missing, so re-running only the gaps exits 0
+    missing = sorted((n for n in mapping if n not in got and not table.get(mapping[n])), key=int)
     return {"expected": len(mapping), "filled": filled, "skipped": skipped, "missing": missing}
 
 
@@ -105,6 +106,10 @@ def main(argv):
                   f"same as source {len(r['same_as_source'])}")
             for k in r["missing"]:
                 print(f"  missing {k}")
+            for k in r["orphans"]:
+                print(f"  orphan {k}")
+            for k in r["same_as_source"]:
+                print(f"  same as source {k}")
             bad += len(r["missing"])
         return 1 if (bad and "--strict" in rest) else 0
     print(__doc__)
