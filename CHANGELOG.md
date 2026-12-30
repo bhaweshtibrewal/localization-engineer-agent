@@ -2,6 +2,18 @@
 
 All notable changes to Localization Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Fixes to `roundtrip.py`. If a source text of yours holds a line break, check the keys around it in every language you imported before.
+
+- Fixed: a source text with a line break was split in the worksheet, so its second line could be saved as the translation of another key. A line break is now written as `\n` and turned back on import.
+- Fixed: a reply that gives two texts for one number was imported with the first one. That number is now left out and named. Lines without a number between numbered lines are named too.
+- Fixed: a nested language file was turned into a line such as `{'x': 'Hi'}`. It is now refused with exit 2.
+- Fixed: a translation that lost or renamed a placeholder passed `audit --strict`. The audit now compares `{name}`, `{0}`, `%s`, `%1$s`, `%.2f`, `%@` and ICU arguments.
+- Fixed: `audit --strict` passed when the translations file was missing or held no language, and an option with a typo was ignored. Both are now exit 2.
+- The list of terms to keep is read in any case and with the mark Excel adds. An empty list stops the run.
+- `--overwrite` keeps the old translations file as a dated copy.
+
 ## v0.5.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

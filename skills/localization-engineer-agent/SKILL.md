@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/localization-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Localization Engineer Agent
@@ -119,6 +119,11 @@ the user can save as project knowledge and paste into the next chat.
 - `audit.txt`: missing, orphaned and equal-to-source cells per language.
 - A build step that fails on a missing translation, with proof it went red once.
 - A short note listing lines waiting for native review.
+
+## What the script does not see
+
+`roundtrip.py` checks that a translation is there and keeps its placeholders, not that it is right or fits the screen.
+It reads flat files only and does not see ICU keywords that were translated (UX Writer Agent's `string_lint.py` does).
 
 ## Quality checklist
 
