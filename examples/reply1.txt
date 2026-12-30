@@ -1,0 +1,5 @@
+Sure! Here are the translations:
+1 | Total
+2) Cerrar
+**3** | Siguiente
+4. Paga {amount}

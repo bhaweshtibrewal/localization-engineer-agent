@@ -1,12 +1,16 @@
 {
   "name": "localization-engineer-agent",
-  "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key. Use it to run numbered translation round trips, audit key drift, fail builds on missing strings and check that translated pages keep their layout.",
-  "version": "0.1.0",
+  "description": "Use when a site or app needs its strings translated or its translations checked: adding languages, finding out why half a page is still in English, making the build fail when a translation is missing, finding stale translations after the English was reworded or fixing a header that breaks in one language. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Not for writing the source text (use ux-writer-agent) or translating marketing pages as new copy (use content-writer-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
   "homepage": "https://github.com/bhaweshtibrewal/localization-engineer-agent",
   "repository": "https://github.com/bhaweshtibrewal/localization-engineer-agent",
   "license": "Apache-2.0",
-  "keywords": ["engineering", "agent skill", "xtarvrse"]
+  "keywords": [
+    "engineering",
+    "agent skill",
+    "xtarvrse"
+  ]
 }

@@ -1,0 +1,10 @@
+{
+  "es": {
+    "cart.empty": "Tu cesta está vacía",
+    "cart.total": "Total",
+    "nav.close": "Close",
+    "nav.next": "Next",
+    "pay.button": "Paga {amount}",
+    "report.ready": "Tu informe está listo"
+  }
+}

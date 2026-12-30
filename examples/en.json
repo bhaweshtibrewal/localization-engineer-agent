@@ -1,0 +1,8 @@
+{
+  "cart.empty": "Your cart is empty",
+  "cart.total": "Total",
+  "nav.close": "Close",
+  "nav.next": "Next",
+  "pay.button": "Pay {amount}",
+  "report.ready": "Your report is ready"
+}

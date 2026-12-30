@@ -1,13 +1,13 @@
 ---
 name: localization-engineer-agent
 description: >-
-  Translates a site or app's strings with a language model and proves every answer landed on the right key. Use it to run numbered translation round trips, audit key drift, fail builds on missing strings and check that translated pages keep their layout.
+  Use when a site or app needs its strings translated or its translations checked: adding languages, finding out why half a page is still in English, making the build fail when a translation is missing, finding stale translations after the English was reworded or fixing a header that breaks in one language. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Not for writing the source text (use ux-writer-agent) or translating marketing pages as new copy (use content-writer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/localization-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Localization Engineer Agent
@@ -161,8 +161,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `localization-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/localization-engineer-agent and opens a pull request that adds the
-  text to `skills/localization-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/localization-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
