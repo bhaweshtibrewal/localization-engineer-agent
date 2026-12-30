@@ -3,6 +3,8 @@
 Localization Engineer Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/localization-engineer-agent. Apache-2.0. See NOTICE.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, post or
+page meant for someone else.
 
 This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
 Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
@@ -18,6 +20,7 @@ failure loud and keep translated pages looking like the same page. Model output 
 - `skills/localization-engineer-agent/references/`: prompt template, layout checklist and key strategy.
 - `skills/localization-engineer-agent/scripts/roundtrip.py`: worksheet, import and audit (standard library).
 - `skills/localization-engineer-agent/references/`: prompt template, layout checklist and key strategy.
+- `skills/localization-engineer-agent/references/whatsapp-and-sms.md`: WhatsApp and SMS rules for this job, with sources and the date read.
 - `skills/localization-engineer-agent/scripts/roundtrip.py`: worksheet, import and audit (standard library).
 
 ## Workflow
@@ -30,6 +33,7 @@ failure loud and keep translated pages looking like the same page. Model output 
 6. Sort cells equal to the source into fine and not fine.
 7. Add `audit --strict` to the build and prove it fails once.
 8. Check layout per language. Send new lines for native review.
+9. For WhatsApp, SMS and email messages follow `references/whatsapp-and-sms.md`: as people speak, one script per message, a native reader checks.
 
 ## Self-setup
 

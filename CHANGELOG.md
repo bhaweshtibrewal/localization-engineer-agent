@@ -2,6 +2,12 @@
 
 All notable changes to Localization Engineer Agent are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- `references/whatsapp-and-sms.md`: the WhatsApp and SMS rules this job needs, from the official sources with the date they were read. The workflow links it.
+- The skill description uses more of the words people say for this job, so an agent finds it for an everyday request.
+- The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
+
 ## v0.3.0
 
 - Fixed `roundtrip.py import`: re-running only the missing numbers no longer reports already filled lines as missing (exit 0). `audit` now lists orphan keys and cells equal to the source, as SKILL.md promises.

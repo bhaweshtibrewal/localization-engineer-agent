@@ -1,6 +1,6 @@
 {
   "name": "localization-engineer-agent",
-  "description": "Use when a site or app needs its strings translated or its translations checked: adding languages, finding out why half a page is still in English, making the build fail when a translation is missing, finding stale translations after the English was reworded or fixing a header that breaks in one language. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Not for writing the source text (use ux-writer-agent) or translating marketing pages as new copy (use content-writer-agent).",
+  "description": "Use when a site or app needs its strings translated or its translations checked: adding languages, finding out why half a page is still in English, translating WhatsApp, SMS and email messages so they sound natural to a native reader, making the build fail when a translation is missing, finding stale translations after the English was reworded or fixing a header that breaks in one language. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Not for writing the source text (use ux-writer-agent) or translating marketing pages as new copy (use content-writer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "localization-engineer-agent",
       "source": "./",
-      "description": "Use when a site or app needs its strings translated or its translations checked: adding languages, finding out why half a page is still in English, making the build fail when a translation is missing, finding stale translations after the English was reworded or fixing a header that breaks in one language. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Not for writing the source text (use ux-writer-agent) or translating marketing pages as new copy (use content-writer-agent)."
+      "description": "Use when a site or app needs its strings translated or its translations checked: adding languages, finding out why half a page is still in English, translating WhatsApp, SMS and email messages so they sound natural to a native reader, making the build fail when a translation is missing, finding stale translations after the English was reworded or fixing a header that breaks in one language. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Not for writing the source text (use ux-writer-agent) or translating marketing pages as new copy (use content-writer-agent)."
     }
   ]
 }
