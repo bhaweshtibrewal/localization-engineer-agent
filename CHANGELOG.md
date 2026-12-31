@@ -2,6 +2,14 @@
 
 All notable changes to Localization Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+**If you ran `worksheet` twice with the same file names after your source texts changed, check the translations that came from the reply to the first sheet: the numbers may have moved, so a text can stand under the wrong key.**
+
+- Fixed: `worksheet` wrote over an earlier worksheet and map. It now stops when one of the two exists. Give both new names for each round. The commands in the README do that now.
+- Fixed: a text with thousands of open braces made the audit very slow.
+- Fixed: lines of a reply that were not imported went to your screen with hidden characters and screen control codes. They are taken out.
+
 ## v0.5.1
 
 Fixes to `roundtrip.py`. If a source text of yours holds a line break, check the keys around it in every language you imported before.

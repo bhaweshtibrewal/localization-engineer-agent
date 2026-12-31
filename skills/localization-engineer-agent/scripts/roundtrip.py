@@ -7,21 +7,30 @@
 
 source.json: {"key": "source text"}. translations.json: {"lang": {"key": "text"}}. Both flat: a nested file is refused.
 A line break inside a text is written as \\n in the worksheet and turned back on import. The audit also compares
-placeholders such as {name}, {0}, %s and %1$s. With --overwrite the old translations file is kept as a dated copy.
+placeholders such as {name}, {0}, %s and %1$s. worksheet never writes over an earlier sheet or map: the numbers
+of a reply belong to the map that was made with its sheet. With --overwrite the old translations file is kept as a dated copy.
 Exit codes: 0 clean, 1 lines missing (import, audit --strict), 2 nothing could be checked or a wrong option.
 """
 import datetime
 import json
+import os
 import pathlib
 import re
 import shutil
 import sys
+import unicodedata
 
 LINE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?\s*(\d+)\s*(?:\*\*)?\s*(?:\||\.|\)|:|\t)\s*(.+?)\s*$")
 
 
 class Stop(Exception):
     """Nothing could be checked: exit 2 and one line that says why."""
+
+
+def show(text, most=80):
+    """Text from a file, safe on a screen: one line, no control codes, no hidden characters, not endless."""
+    flat = "".join(c for c in " ".join(text.split()) if unicodedata.category(c) not in ("Cc", "Cf"))
+    return flat[:most]
 
 
 def read_text(p):
@@ -70,32 +79,38 @@ PRINTF = re.compile(r"%\((\w+)\)[sdif]|(%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|l
 PLURALS = {"zero", "one", "two", "few", "many", "other"}
 
 
-def _close(s, i):
-    """Index of the brace that closes the one at i, or -1."""
-    depth = 0
-    for j in range(i, len(s)):
-        depth += (s[j] == "{") - (s[j] == "}")
-        if depth == 0:
-            return j
-    return -1
+DOUBLE = re.compile(r"\{\{\s*([\w.]+)\s*\}\}")
+SINGLE = re.compile(r"\s*([\w.]+)\s*(?:,\s*(\w+)\s*(?:,(.*))?)?$", re.S)
+
+
+def _pairs(s):
+    """{index of an opening brace: index of the brace that closes it}. One without an end is not in it."""
+    waiting, pairs = [], {}
+    for j, c in enumerate(s):
+        if c == "{":
+            waiting.append(j)
+        elif c == "}" and waiting:
+            pairs[waiting.pop()] = j
+    return pairs
 
 
 def icu(s):
     """(names at the top level, names inside branches, [(name, kind, keywords)]) of the {..} parts of a message."""
-    top, inner, forks, i = [], [], [], 0
+    top, inner, forks, i, pairs = [], [], [], 0, _pairs(s)
     while (i := s.find("{", i)) >= 0:
-        if s.startswith("{{", i) and (m := re.match(r"\{\{\s*([\w.]+)\s*\}\}", s[i:])):
+        if m := DOUBLE.match(s, i):
             top.append(m.group(1))
-            i += m.end()
+            i = m.end()
             continue
-        end = _close(s, i)
-        m = re.match(r"\s*([\w.]+)\s*(?:,\s*(\w+)\s*(?:,(.*))?)?$", s[i + 1:end], re.S) if end > 0 else None
+        end = pairs.get(i, -1)
+        m = SINGLE.match(s, i + 1, end) if end > 0 else None
         if m:
             top.append(m.group(1))
             if (m.group(2) or "").lower() in ("plural", "select", "selectordinal"):
                 rest, words, j = m.group(3) or "", [], 0
+                ends = _pairs(rest)
                 while (k := rest.find("{", j)) >= 0:
-                    stop = _close(rest, k)
+                    stop = ends.get(k, -1)
                     if stop < 0:
                         break
                     words.append(re.sub(r"offset:\s*\d+", "", rest[j:k]).strip())
@@ -202,6 +217,9 @@ def run(argv):
     if wrong:
         raise Stop(f"unknown option {', '.join(wrong)}")
     if cmd == "worksheet" and len(rest) == 5:
+        for p in rest[3:]:
+            if os.path.lexists(p):
+                raise Stop(f"{p} exists. A reply fits only the map made with its sheet, so give both new names")
         text, mapping = worksheet(flat(read_json(rest[0]), rest[0]), read_translations(rest[1]), rest[2])
         pathlib.Path(rest[3]).write_text(text, encoding="utf-8")
         write_json(rest[4], mapping)
@@ -224,7 +242,7 @@ def run(argv):
         if res["unknown"]:
             print("not imported, number not in the map: " + ", ".join(res["unknown"]))
         for line in res["loose"]:
-            print(f"not imported, no number: {line[:80]}")
+            print(f"not imported, no number: {show(line)}")
         if res["missing"]:
             print("missing numbers: " + ", ".join(res["missing"]) + " (re-run these only)")
             return 1
@@ -249,7 +267,7 @@ def run(argv):
             for k in r["missing"]:
                 print(f"  missing {k}")
             for k in r["orphans"]:
-                print(f"  orphan {k}")
+                print(f"  orphan {show(k, 300)}")
             for k in r["same_as_source"]:
                 print(f"  same as source {k}")
             for k in r["placeholders"]:
