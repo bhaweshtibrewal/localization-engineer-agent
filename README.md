@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Localization Engineer Agent: Translates a site or app's strings with a language model and proves every answer landed on the right key. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Localization Engineer Agent: Translate your app with a language model and know that no string was missed. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Localization Engineer Agent: AI agent skill
@@ -48,9 +48,6 @@ A label that wraps can hide its own overflow, so it measures each language and n
 <br clear="all">
 
 **What it won't do:** writing the source text (use the [UX Writer Agent](https://github.com/bhaweshtibrewal/ux-writer-agent)) or translating marketing pages as new copy (use the [Content Writer Agent](https://github.com/bhaweshtibrewal/content-writer-agent)).
-
-**What the script does not see:** `roundtrip.py` checks that a translation is there and keeps its placeholders, not that it is right or fits the screen.
-It reads flat files only and does not see ICU keywords that were translated (UX Writer Agent's `string_lint.py` does).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
