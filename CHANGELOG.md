@@ -2,6 +2,12 @@
 
 All notable changes to Localization Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- The page has a new title: "Localization Engineer: translate your app and see what was missed". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.2
 
 **If you ran `worksheet` twice with the same file names after your source texts changed, check the translations that came from the reply to the first sheet: the numbers may have moved, so a text can stand under the wrong key.**
