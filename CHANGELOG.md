@@ -2,6 +2,16 @@
 
 All notable changes to Localization Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+Run the audit again when your texts use {{value, number}}, {} or {price:.2f}: a lost one was not reported.
+
+- Fixed: the audit in `roundtrip.py` did not see placeholders such as {}, {user-name}, {price:.2f}, {{value, number}} and {{{raw}}}. A translation without them passed.
+- Fixed: the import took away a star that belongs to the text, as in "Email *". Only the stars a chat adds for bold are taken off now.
+- Fixed: a line after the last number of a reply was dropped without a word. It is now named.
+- Fixed: an empty source text was asked for in each worksheet and reported as missing for ever.
+- Fixed: a numbered line with only stars counted as filled.
+
 ## v0.5.4
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

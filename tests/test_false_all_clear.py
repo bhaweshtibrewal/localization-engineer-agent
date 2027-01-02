@@ -124,3 +124,36 @@ def test_overwrite_keeps_the_old_file():
         code, text = f.run("import", "r.txt", "m.json", "t.json", "fr", "--overwrite")
         backups = list(f.dir.glob("t.json.*.bak"))
         assert code == 0 and len(backups) == 1 and "by a person" in backups[0].read_text(encoding="utf-8"), text
+
+
+def test_more_ways_to_write_a_placeholder_are_compared():
+    for src in ("{{value, number}} left", "Hi {}", "{price:.2f} each", "{{{raw}}} sent", "Hi {user-name}", "{ {name} } left", "{0:N2} paid", "{{user-name}}"):
+        assert rt.placeholders(src) and rt.placeholders(src) == rt.placeholders("x " + src), src
+        rep = rt.audit({"k": src}, {"fr": {"k": "rien"}})
+        assert rep["fr"]["placeholders"] == ["k"], src
+    assert rt.placeholders("Write {one or two words} here") == []
+
+
+def test_a_star_that_belongs_to_the_text_stays():
+    got = rt.parse_reply("1 | Correo *\n2 | * obligatorio\n3 | **Fermer**\n**4.** Oui\n**5 | Non**\n6 | **Gras** fin\n- **7)** *Aide*\n**8 | Prix ***\n")
+    assert got == {"1": "Correo *", "2": "* obligatorio", "3": "Fermer", "4": "Oui", "5": "Non", "6": "**Gras** fin", "7": "Aide", "8": "Prix *"}, got
+
+
+def test_a_line_after_the_last_number_is_named():
+    with Folder() as f:
+        f.put("m.json", {"1": "a"})
+        f.put("r.txt", "Here you go:\n1 | Etapes :\nappuyez\n")
+        code, text = f.run("import", "r.txt", "m.json", "t.json", "fr")
+        assert code == 0 and "after the last number: appuyez" in text, text
+
+
+def test_an_empty_source_text_needs_no_translation():
+    src = {"a": "", "b": "Hi", "c": " "}
+    assert rt.worksheet(src, {}, "fr") == ("1 | Hi\n", {"1": "b"})
+    rep = rt.audit(src, {"fr": {"a": "", "b": "Salut"}})["fr"]
+    assert rep["missing"] == [] and rep["same_as_source"] == [], rep
+
+
+def test_a_line_with_only_stars_fills_nothing():
+    trans = {}
+    assert rt.do_import("1 | **\n2 | Oui\n", {"1": "a", "2": "b"}, trans, "fr")["missing"] == ["1"] and trans == {"fr": {"b": "Oui"}}

@@ -83,6 +83,21 @@ DOUBLE = re.compile(r"\{\{\s*([\w.]+)\s*\}\}")
 SINGLE = re.compile(r"\s*([\w.]+)\s*(?:,\s*(\w+)\s*(?:,(.*))?)?$", re.S)
 
 
+OTHER = re.compile(r"([#/^&>]?[\w.$\[\]-]*)(?:\s*[:,!|][^{}]*)?")
+
+
+def _other(s, start, end):
+    """The name in {}, {user-name}, {price:.2f}, {{value, number}} or {{{raw}}}. None when it is a sentence in braces."""
+    if end - start > 200:
+        return None
+    body = s[start + 1:end].strip()
+    for _ in range(2):
+        if body.startswith("{") and body.endswith("}"):
+            body = body[1:-1].strip()
+    m = OTHER.fullmatch(body)
+    return (m.group(1) or "{}") if m else None
+
+
 def _pairs(s):
     """{index of an opening brace: index of the brace that closes it}. One without an end is not in it."""
     waiting, pairs = [], {}
@@ -119,7 +134,12 @@ def icu(s):
                     forks += c
                     j = stop + 1
                 forks.append((m.group(1), m.group(2).lower(), words))
-        i = end + 1 if end > 0 else i + 1
+        elif end > 0 and (name := _other(s, i, end)):
+            top.append(name)
+        else:
+            i += 1  # no placeholder: look at what stands inside
+            continue
+        i = end + 1
     return top, inner, forks
 
 
@@ -137,26 +157,35 @@ def write_json(p, obj):
 
 def worksheet(source, trans, lang):
     have = trans.get(lang, {})
-    todo = [k for k in sorted(source) if not have.get(k)]
+    todo = [k for k in sorted(source) if source[k].strip() and not have.get(k)]
     lines = [f"{i} | {to_line(source[k])}" for i, k in enumerate(todo, 1)]
     mapping = {str(i): k for i, k in enumerate(todo, 1)}
     return "\n".join(lines) + ("\n" if lines else ""), mapping
 
 
+def unbold(text):
+    """The text without the ** or * a chat puts around it. A star that belongs to the text, as in "Email *", stays."""
+    if text.count("**") % 2:
+        text = text[2:] if text.startswith("**") else text[:-2] if text.endswith("**") else text
+    text = text.strip()
+    m = re.fullmatch(r"(\*\*?)([^*]+)\1", text)
+    return m.group(2).strip() if m else text
+
+
 def read_reply(text):
-    """(number: text, numbers given twice with another text, lines between numbered lines that have no number)."""
+    """(number: text, numbers given twice with another text, lines between numbered lines that have no number, lines after them)."""
     out, twice, loose, waiting = {}, set(), [], []
     for raw in re.split(r"\r\n|\n|\r", text):
         m = LINE.match(raw)
-        if m and m.group(2).strip():
-            value = from_line(m.group(2).strip().strip("*").strip())
+        value = from_line(unbold(m.group(2).strip())) if m else ""
+        if value:
             if out.setdefault(m.group(1), value) != value:
                 twice.add(m.group(1))
             loose += waiting
             waiting = []
         elif raw.strip() and out:
             waiting.append(raw.strip())
-    return out, twice, loose
+    return out, twice, loose, waiting
 
 
 def parse_reply(text):
@@ -164,7 +193,7 @@ def parse_reply(text):
 
 
 def do_import(reply, mapping, trans, lang, overwrite=False):
-    got, twice, loose = read_reply(reply)
+    got, twice, loose, after = read_reply(reply)
     for num in twice:
         del got[num]  # two texts for one number: guessing would put a text under the wrong key
     table = trans.setdefault(lang, {})
@@ -181,7 +210,7 @@ def do_import(reply, mapping, trans, lang, overwrite=False):
     # a number already filled in an earlier run is not missing, so re-running only the gaps exits 0
     missing = sorted((n for n in mapping if n not in got and not table.get(mapping[n])), key=int)
     return {"expected": len(mapping), "filled": filled, "skipped": skipped, "missing": missing,
-            "twice": sorted(twice, key=int), "loose": loose, "unknown": sorted((n for n in got if n not in mapping), key=int)}
+            "twice": sorted(twice, key=int), "loose": loose, "after": after, "unknown": sorted((n for n in got if n not in mapping), key=int)}
 
 
 def audit(source, trans, keep=()):
@@ -189,9 +218,9 @@ def audit(source, trans, keep=()):
     report = {}
     for lang, table in sorted(trans.items()):
         report[lang] = {
-            "missing": sorted(k for k in source if not table.get(k)),
+            "missing": sorted(k for k in source if source[k].strip() and not table.get(k)),
             "orphans": sorted(k for k in table if k not in source),
-            "same_as_source": sorted(k for k in source if table.get(k) == source[k] and " ".join(source[k].split()).casefold() not in keep),
+            "same_as_source": sorted(k for k in source if source[k].strip() and table.get(k) == source[k] and " ".join(source[k].split()).casefold() not in keep),
             "placeholders": sorted(k for k in source if table.get(k) and placeholders(table[k]) != placeholders(source[k])),
         }
     return report
@@ -243,6 +272,8 @@ def run(argv):
             print("not imported, number not in the map: " + ", ".join(res["unknown"]))
         for line in res["loose"]:
             print(f"not imported, no number: {show(line)}")
+        for line in res["after"]:
+            print(f"not imported, after the last number: {show(line)}")
         if res["missing"]:
             print("missing numbers: " + ", ".join(res["missing"]) + " (re-run these only)")
             return 1
